@@ -325,7 +325,7 @@ public partial class SettingsWindow : Window
         ValidationText.Text = message;
     }
 
-    private const string RepoUrl = "https://github.com/kreaton/ZaptecCharger";
+    internal const string RepoUrl = "https://github.com/kreaton/ZaptecCharger";
 
     private async void CheckForUpdates_Click(object sender, RoutedEventArgs e)
     {

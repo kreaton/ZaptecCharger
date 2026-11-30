@@ -11,8 +11,13 @@ internal static class Program
         // and may exit the process. Don't swallow exceptions here.
         VelopackApp.Build().Run();
 
+        // Check GitHub for a newer version in the background; it installs after the app closes.
+        BackgroundUpdate.Start(SettingsWindow.RepoUrl);
+
         var app = new App();
         app.InitializeComponent();
         app.Run(new MainWindow());
+
+        BackgroundUpdate.ApplyOnExit();
     }
 }
