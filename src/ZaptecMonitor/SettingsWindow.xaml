@@ -166,7 +166,7 @@
 
                         <TextBlock Text="CREDITS" Style="{StaticResource Caption}" Margin="0,8,0,4" />
                         <TextBlock TextWrapping="Wrap" FontSize="12" LineHeight="18">
-                            <Run FontWeight="SemiBold">Idea &amp; ownership</Run> — Per Hejndorf<LineBreak />
+                            <Run FontWeight="SemiBold">Idea &amp; ownership</Run> — <Hyperlink NavigateUri="https://github.com/kreaton" RequestNavigate="Link_RequestNavigate" ToolTip="github.com/kreaton">Per Hejndorf</Hyperlink><LineBreak />
                             <Run FontWeight="SemiBold">Code</Run> — written with Claude (Anthropic) in Claude Code<LineBreak />
                             <Run FontWeight="SemiBold">Charger API</Run> — Zaptec Cloud API<LineBreak />
                             <Run FontWeight="SemiBold">Electricity prices</Run> — stromligning.dk<LineBreak />
@@ -181,6 +181,13 @@
                             <Hyperlink NavigateUri="https://portal.zaptec.com" RequestNavigate="Link_RequestNavigate">Zaptec portal</Hyperlink>
                         </TextBlock>
 
+                        <!-- Buy Me a Coffee's own button, at the height their embed code uses for the small one. -->
+                        <TextBlock Margin="0,14,0,0" HorizontalAlignment="Left">
+                            <Hyperlink NavigateUri="https://www.buymeacoffee.com/phejndorf" RequestNavigate="Link_RequestNavigate" TextDecorations="{x:Null}"
+                                       ToolTip="buymeacoffee.com/phejndorf" AutomationProperties.Name="Buy me a coffee">
+                                <Image Source="/Assets/bmc-button.png" Width="128" Height="36" RenderOptions.BitmapScalingMode="HighQuality" />
+                            </Hyperlink>
+                        </TextBlock>
                         <TextBlock Style="{StaticResource Hint}" Margin="0,14,0,0">
                             Not affiliated with or endorsed by Zaptec. Use at your own risk.
                         </TextBlock>
