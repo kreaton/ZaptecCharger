@@ -50,11 +50,7 @@ public partial class HistoryWindow : Window
         Closed += (_, _) => _prices.Dispose();
     }
 
-    private void SetRange(DateTime from, DateTime to)
-    {
-        FromPicker.SelectedDate = from;
-        ToPicker.SelectedDate = to;
-    }
+    private void SetRange(DateTime from, DateTime to) => Dates.SetDates(from, to);
 
     private async void Preset_Click(object sender, RoutedEventArgs e)
     {
@@ -82,9 +78,9 @@ public partial class HistoryWindow : Window
             StatusText.Text = "Not connected to a charger yet. Sign in from Settings first.";
             return;
         }
-        if (FromPicker.SelectedDate is not { } fromDate || ToPicker.SelectedDate is not { } toDate)
+        if (Dates.From is not { } fromDate || Dates.To is not { } toDate)
         {
-            StatusText.Text = "Pick both dates.";
+            StatusText.Text = "Pick a first and a last date.";
             return;
         }
         if (toDate < fromDate) (fromDate, toDate) = (toDate, fromDate);
@@ -178,7 +174,7 @@ public partial class HistoryWindow : Window
         var dlg = new SaveFileDialog
         {
             Filter = "CSV file (*.csv)|*.csv",
-            FileName = $"charge-history-{FromPicker.SelectedDate:yyyy-MM-dd}-to-{ToPicker.SelectedDate:yyyy-MM-dd}.csv",
+            FileName = $"charge-history-{Dates.From:yyyy-MM-dd}-to-{Dates.To:yyyy-MM-dd}.csv",
         };
         if (dlg.ShowDialog(this) != true) return;
 

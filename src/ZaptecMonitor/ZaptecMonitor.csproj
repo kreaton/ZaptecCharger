@@ -21,6 +21,8 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- From GitHub Packages, see nuget.config. -->
+    <PackageReference Include="Kreaton.DatePickers" Version="1.0.1" />
     <PackageReference Include="Velopack" Version="1.3.39-g8d2844f" />
   </ItemGroup>
 

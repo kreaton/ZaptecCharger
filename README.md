@@ -77,7 +77,7 @@ A car plugged in outside the schedule window may charge until the next refresh p
 
 Press the **history** button (🕘) next to refresh, or **Ctrl+H**, to open a table of how much energy was charged in each hour. Only hours with charging are listed.
 
-- Pick a **From** and **To** date and press **Show**, or use **Last 7 days**, **Last 30 days**, **This month** or **Last month**.
+- Pick the **Dates**, or type them (such as `2026-03` for a month), and press **Show**, or use **Last 7 days**, **Last 30 days**, **This month** or **Last month**.
 - The bottom of the window shows the total kWh and how many hours and days had charging.
 - Select rows and press **Ctrl+C** to paste them into Excel, or use **Export CSV…** to save the whole table.
 - Times are your PC's local time. If Zaptec has no hourly readings for a session, its energy is spread evenly over the session and marked **≈**.
@@ -122,6 +122,15 @@ The app is built with WPF on .NET 10. It's split in two projects:
 Installs and updates use [Velopack](https://velopack.io).
 
 To run it from source, you need the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0):
+
+The date picker comes from [Kreaton.DatePickers](https://github.com/kreaton/DatePickers) on GitHub Packages, which wants a GitHub sign-in also for public packages. Do this once per PC, in PowerShell and with your own user name:
+
+```powershell
+gh auth refresh -h github.com -s read:packages
+dotnet nuget add source https://nuget.pkg.github.com/kreaton/index.json --name kreaton --username USER --password (gh auth token)
+```
+
+Then:
 
 ```powershell
 dotnet run --project src/ZaptecMonitor
