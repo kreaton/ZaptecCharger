@@ -2,4 +2,5 @@
   <Project Path="src/Stromligning/Stromligning.csproj" />
   <Project Path="src/Zaptec.Api/Zaptec.Api.csproj" />
   <Project Path="src/ZaptecMonitor/ZaptecMonitor.csproj" />
+  <Project Path="tests/ZaptecMonitor.Tests/ZaptecMonitor.Tests.csproj" />
 </Solution>

@@ -125,7 +125,11 @@ public sealed class AppSettings
         var path = File.Exists(UserSettingsPath) ? UserSettingsPath
                  : File.Exists(DefaultSettingsPath) ? DefaultSettingsPath
                  : null;
+        return Load(path);
+    }
 
+    internal static AppSettings Load(string? path)
+    {
         var s = path is null
             ? new AppSettings()
             : JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(path), ReadOptions) ?? new AppSettings();
@@ -147,15 +151,17 @@ public sealed class AppSettings
     }
 
     /// <summary>Writes the per-user settings file, with the password DPAPI-protected.</summary>
-    public void Save()
+    public void Save() => Save(UserSettingsPath);
+
+    internal void Save(string path)
     {
         var copy = Clone();
         copy.Zaptec.ProtectedPassword = string.IsNullOrEmpty(Zaptec.Password) ? "" : Protect(Zaptec.Password);
         copy.Zaptec.Password = "";
 
-        Directory.CreateDirectory(Path.GetDirectoryName(UserSettingsPath)!);
-        File.WriteAllText(UserSettingsPath, JsonSerializer.Serialize(copy, WriteOptions));
-        LoadedFrom = UserSettingsPath;
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        File.WriteAllText(path, JsonSerializer.Serialize(copy, WriteOptions));
+        LoadedFrom = path;
     }
 
     public AppSettings Clone()
